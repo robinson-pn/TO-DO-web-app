@@ -1,0 +1,360 @@
+<!-- Declare HTML5 so browsers use the modern document standard. -->
+<!DOCTYPE html>
+<!-- Start the HTML document and set English as the page language. -->
+<html lang="en">
+<!-- Begin the head section that contains page setup information. -->
+<head>
+  <!-- Use UTF-8 character encoding so text and symbols display correctly. -->
+  <meta charset="UTF-8">
+  <!-- Make the layout responsive to the device viewport width. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Load Font Awesome for lightweight interface icons. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Set the name shown in the browser tab. -->
+  <title>Todo App Dashboard</title>
+  <!-- Connect the page to its external stylesheet. -->
+  <link rel="stylesheet" href="style.css">
+<!-- Close the head section. -->
+</head>
+<!-- Begin the visible page content. -->
+<body>
+  <!-- Create the three-column dashboard shell. -->
+  <div class="dashboard">
+    <!-- Create the fixed left navigation sidebar. -->
+    <aside class="sidebar">
+      <!-- Create the brand row at the top of the sidebar. -->
+      <div class="sidebar-header">
+        <!-- Show a hamburger menu button for the app navigation. -->
+        <button class="icon-button menu-button" type="button" aria-label="Open menu">
+          <!-- Render the hamburger icon with Font Awesome. -->
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        <!-- Close the menu button. -->
+        </button>
+        <!-- Display the application name. -->
+        <h1 class="brand-title">Todo App</h1>
+      <!-- Close the sidebar header. -->
+      </div>
+      <!-- Create the first group of sidebar navigation links. -->
+      <nav class="sidebar-menu" aria-label="Primary navigation">
+        <!-- Create the Account navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Account icon. -->
+          <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+          <!-- Display the Account label. -->
+          <span>Account</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Account item. -->
+        </a>
+        <!-- Create the General navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left General icon. -->
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+          <!-- Display the General label. -->
+          <span>General</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the General item. -->
+        </a>
+        <!-- Create the Calendar navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Calendar icon. -->
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <!-- Display the Calendar label. -->
+          <span>Calendar</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Calendar item. -->
+        </a>
+      <!-- Close the first navigation group. -->
+      </nav>
+      <!-- Draw a divider below the first navigation group. -->
+      <div class="menu-divider"></div>
+      <!-- Create the productivity group of sidebar links. -->
+      <nav class="sidebar-menu" aria-label="Productivity navigation">
+        <!-- Create the Productivity navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Productivity icon. -->
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+          <!-- Display the Productivity label. -->
+          <span>Productivity</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Productivity item. -->
+        </a>
+        <!-- Create the Reminders navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Reminders icon. -->
+          <i class="fa-regular fa-square-check" aria-hidden="true"></i>
+          <!-- Display the Reminders label. -->
+          <span>Reminders</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Reminders item. -->
+        </a>
+        <!-- Create the Theme navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Theme icon. -->
+          <i class="fa-regular fa-sun" aria-hidden="true"></i>
+          <!-- Display the Theme label. -->
+          <span>Theme</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Theme item. -->
+        </a>
+      <!-- Close the productivity navigation group. -->
+      </nav>
+      <!-- Draw a divider below the productivity group. -->
+      <div class="menu-divider"></div>
+      <!-- Create the final information and utility group. -->
+      <nav class="sidebar-menu" aria-label="Support navigation">
+        <!-- Create the Help and Feedback item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Help icon. -->
+          <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+          <!-- Display the Help and Feedback label. -->
+          <span>Help &amp; Feedback</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Help and Feedback item. -->
+        </a>
+        <!-- Create the About navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left About icon. -->
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <!-- Display the About label. -->
+          <span>About</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the About item. -->
+        </a>
+        <!-- Create the What's New navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left What's New icon. -->
+          <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+          <!-- Display the What's New label. -->
+          <span>What's New</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the What's New item. -->
+        </a>
+        <!-- Create the Sync navigation item. -->
+        <a class="menu-item" href="#">
+          <!-- Display the left Sync icon. -->
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+          <!-- Display the Sync label. -->
+          <span>Sync</span>
+          <!-- Display the right chevron. -->
+          <i class="fa-solid fa-chevron-right menu-chevron" aria-hidden="true"></i>
+        <!-- Close the Sync item. -->
+        </a>
+      <!-- Close the support navigation group. -->
+      </nav>
+    <!-- Close the sidebar. -->
+    </aside>
+    <!-- Create the flexible center workspace. -->
+    <main class="workspace">
+      <!-- Create the top header row. -->
+      <header class="top-header">
+        <!-- Create a pill-shaped search field container. -->
+        <div class="search-box">
+          <!-- Add the search placeholder text. -->
+          <input type="search" placeholder="Search" aria-label="Search tasks">
+          <!-- Add the magnifying-glass icon on the right. -->
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <!-- Close the search field container. -->
+        </div>
+        <!-- Create the right-side header actions. -->
+        <div class="header-actions">
+          <!-- Create the notification button. -->
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <!-- Render the bell icon. -->
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <!-- Close the notification button. -->
+          </button>
+          <!-- Create the list view toggle button. -->
+          <button class="icon-button" type="button" aria-label="List view">
+            <!-- Render the list icon. -->
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+          <!-- Close the view button. -->
+          </button>
+        <!-- Close the header actions. -->
+        </div>
+      <!-- Close the top header. -->
+      </header>
+      <!-- Create the tabs and board action row. -->
+      <section class="subnav" aria-label="Project views">
+        <!-- Group the left-side view tabs. -->
+        <div class="tabs">
+          <!-- Mark All as the active tab. -->
+          <button class="tab active" type="button">All</button>
+          <!-- Create the Overview tab. -->
+          <button class="tab" type="button">Overview</button>
+          <!-- Create the Project tab. -->
+          <button class="tab" type="button">Project</button>
+          <!-- Create the List tab. -->
+          <button class="tab" type="button">List</button>
+        <!-- Close the tabs group. -->
+        </div>
+        <!-- Group the right-side board actions. -->
+        <div class="board-actions">
+          <!-- Create the Filters button. -->
+          <button class="action-button" type="button">
+            <!-- Render the filter icon. -->
+            <i class="fa-solid fa-filter" aria-hidden="true"></i>
+            <!-- Write the Filters label. -->
+            <span>Filters</span>
+          <!-- Close the Filters button. -->
+          </button>
+          <!-- Create the Sort button. -->
+          <button class="action-button" type="button">
+            <!-- Render the sort icon. -->
+            <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+            <!-- Write the Sort label. -->
+            <span>Sort</span>
+          <!-- Close the Sort button. -->
+          </button>
+        <!-- Close the board actions. -->
+        </div>
+      <!-- Close the sub-navigation section. -->
+      </section>
+      <!-- Create the three-column Kanban board. -->
+      <section class="kanban-board" aria-label="Kanban board">
+        <!-- Create the To do List column. -->
+        <section class="kanban-column">
+          <!-- Create the column heading row. -->
+          <header class="column-header">
+            <!-- Display the To do List title. -->
+            <h2>To do List</h2>
+            <!-- Create the circular add button. -->
+            <button class="add-button" type="button" aria-label="Add task to To do List">+</button>
+          <!-- Close the column heading row. -->
+          </header>
+          <!-- Start the card stack. -->
+          <div class="task-list">
+            <!-- Create the Mobile App Design card. -->
+            <article class="task-card">
+              <!-- Create the card title row. -->
+              <div class="card-heading"><h3>Mobile App Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div>
+              <!-- Add the task subtitle. -->
+              <p class="task-subtitle">Wireframing, Colors, Fonts</p>
+              <!-- Add the progress label above the bar. -->
+              <div class="progress-label">Progress 50%</div>
+              <!-- Create the progress track. -->
+              <div class="progress-track todo-progress"><div class="progress-fill" style="width: 50%"></div></div>
+              <!-- Create the card footer. -->
+              <div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div>
+            <!-- Close the Mobile App Design card. -->
+            </article>
+            <!-- Create the UI/UX Design card. -->
+            <article class="task-card">
+              <div class="card-heading"><h3>Ui/Ux Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div>
+              <p class="task-subtitle">Wireframing, Colors, Fonts</p>
+              <div class="progress-label">Progress 50%</div>
+              <div class="progress-track todo-progress"><div class="progress-fill" style="width: 50%"></div></div>
+              <div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div>
+            </article>
+            <!-- Create the Product Design card. -->
+            <article class="task-card">
+              <div class="card-heading"><h3>Product Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div>
+              <p class="task-subtitle">Wireframing, Colors, Fonts</p>
+              <div class="progress-label">Progress 50%</div>
+              <div class="progress-track todo-progress"><div class="progress-fill" style="width: 50%"></div></div>
+              <div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div>
+            </article>
+            <!-- Create the Web App Design card. -->
+            <article class="task-card">
+              <div class="card-heading"><h3>Web App Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div>
+              <p class="task-subtitle">Wireframing, Colors, Fonts</p>
+              <div class="progress-label">Progress 50%</div>
+              <div class="progress-track todo-progress"><div class="progress-fill" style="width: 50%"></div></div>
+              <div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div>
+            </article>
+          <!-- Close the To do card stack. -->
+          </div>
+        <!-- Close the To do List column. -->
+        </section>
+        <!-- Create the In Progress column. -->
+        <section class="kanban-column">
+          <!-- Create the In Progress heading row. -->
+          <header class="column-header"><h2>In Progress</h2><button class="add-button" type="button" aria-label="Add task to In Progress">+</button></header>
+          <!-- Start the In Progress card stack. -->
+          <div class="task-list">
+            <!-- Create a 70 percent Website Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Website Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 70%</div><div class="progress-track progress-purple"><div class="progress-fill" style="width: 70%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the second 70 percent Website Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Website Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 70%</div><div class="progress-track progress-purple"><div class="progress-fill" style="width: 70%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the 90 percent Web App Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Web App Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 90%</div><div class="progress-track progress-purple"><div class="progress-fill" style="width: 90%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the 50 percent Product Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Product Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 50%</div><div class="progress-track progress-purple"><div class="progress-fill" style="width: 50%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+          <!-- Close the In Progress card stack. -->
+          </div>
+        <!-- Close the In Progress column. -->
+        </section>
+        <!-- Create the Done column. -->
+        <section class="kanban-column">
+          <!-- Create the Done heading row. -->
+          <header class="column-header"><h2>Done</h2><button class="add-button" type="button" aria-label="Add task to Done">+</button></header>
+          <!-- Start the Done card stack. -->
+          <div class="task-list">
+            <!-- Create the 30 percent Website Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Website Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 30%</div><div class="progress-track progress-orange"><div class="progress-fill" style="width: 30%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the 40 percent Finance App Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Finance App Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 40%</div><div class="progress-track progress-orange"><div class="progress-fill" style="width: 40%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the 30 percent To do App card. -->
+            <article class="task-card"><div class="card-heading"><h3>To do App</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 30%</div><div class="progress-track progress-orange"><div class="progress-fill" style="width: 30%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+            <!-- Create the 40 percent Web App Design card. -->
+            <article class="task-card"><div class="card-heading"><h3>Web App Design</h3><button class="more-button" type="button" aria-label="Task menu"><i class="fa-solid fa-ellipsis"></i></button></div><p class="task-subtitle">Wireframing, Colors, Fonts</p><div class="progress-label">Progress 40%</div><div class="progress-track progress-orange"><div class="progress-fill" style="width: 40%"></div></div><div class="card-footer"><span class="date-pill">22 March 2025</span><div class="card-meta"><span><i class="fa-regular fa-comment"></i>3</span><span><i class="fa-solid fa-paperclip"></i>5</span></div></div></article>
+          <!-- Close the Done card stack. -->
+          </div>
+        <!-- Close the Done column. -->
+        </section>
+      <!-- Close the Kanban board. -->
+      </section>
+    <!-- Close the center workspace. -->
+    </main>
+    <!-- Create the fixed right utility panel. -->
+    <aside class="right-panel">
+      <!-- Create the calendar card. -->
+      <section class="widget calendar-widget">
+        <!-- Display the Calendar card title. -->
+        <h2>Calendar</h2>
+        <!-- Create the month selector row. -->
+        <div class="month-row"><strong>Mar 2025</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></div>
+        <!-- Create the seven-column weekday header. -->
+        <div class="calendar-grid weekday-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <!-- Create the dates grid for the month. -->
+        <div class="calendar-grid dates-grid">
+          <!-- Add dates 1 through 31. -->
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+        <!-- Close the dates grid. -->
+        </div>
+      <!-- Close the calendar card. -->
+      </section>
+      <!-- Create Today's Project card. -->
+      <section class="widget project-widget">
+        <!-- Display Today's Project title. -->
+        <h2>Today's Project</h2>
+        <!-- Start the compact project card stack. -->
+        <div class="project-list">
+          <!-- Create the Website Design summary card. -->
+          <article class="project-card"><h3>Website Design</h3><p>Wireframing, Colors, Fonts</p></article>
+          <!-- Create the Responsive Design summary card. -->
+          <article class="project-card"><h3>Responsive Design</h3><p>Wireframing, Colors, Fonts</p></article>
+          <!-- Create the Wireframe Design summary card. -->
+          <article class="project-card"><h3>Wireframe Design</h3><p>Wireframing, Colors, Fonts</p></article>
+          <!-- Create the Mobile App Design summary card. -->
+          <article class="project-card"><h3>Mobile App Design</h3><p>Wireframing, Colors, Fonts</p></article>
+        <!-- Close the project card stack. -->
+        </div>
+      <!-- Close Today's Project card. -->
+      </section>
+    <!-- Close the right utility panel. -->
+    </aside>
+  <!-- Close the dashboard shell. -->
+  </div>
+<!-- Close the visible page content. -->
+</body>
+<!-- Close the HTML document. -->
+</html>

@@ -1,0 +1,711 @@
+/* Store repeated colors and spacing values as reusable variables. */
+:root {
+  /* Set the page background to the requested soft lavender. */
+  --page-bg: #F3F4FA;
+  /* Set cards and panels to crisp white. */
+  --white: #FFFFFF;
+  /* Set the common subtle border color. */
+  --border: #E5E7EB;
+  /* Set the primary dark text color. */
+  --text: #111827;
+  /* Set a softer secondary text color. */
+  --muted: #6B7280;
+  /* Set the vibrant progress and accent purple. */
+  --purple: #6347F9;
+  /* Set the burnt orange used by Done progress bars. */
+  --orange: #D9531E;
+  /* Set the soft peach track behind Done progress. */
+  --peach: #FDECE4;
+  /* Set the standard 12 pixel card radius. */
+  --radius-lg: 12px;
+}
+/* Reset browser spacing and make border sizing predictable. */
+* {
+  /* Include padding and borders inside each element's width. */
+  box-sizing: border-box;
+  /* Remove default outer spacing from every element. */
+  margin: 0;
+  /* Remove default inner spacing from every element. */
+  padding: 0;
+}
+/* Style the page body and overall dashboard font. */
+body {
+  /* Use a clean native sans-serif font stack. */
+  font-family: Arial, Helvetica, sans-serif;
+  /* Apply the dark text color by default. */
+  color: var(--text);
+  /* Fill the viewport with the lavender page background. */
+  background: var(--page-bg);
+  /* Prevent horizontal page overflow at normal desktop widths. */
+  overflow-x: hidden;
+}
+/* Arrange all three dashboard regions in one row. */
+.dashboard {
+  /* Turn the dashboard into a horizontal flex container. */
+  display: flex;
+  /* Let the dashboard fill the viewport width. */
+  width: 100%;
+  /* Let the dashboard fill the viewport height. */
+  min-height: 100vh;
+  /* Add a small gap between the major regions. */
+  gap: 16px;
+  /* Add 16 pixels of outer breathing room. */
+  padding: 16px;
+}
+/* Style the fixed-width left navigation surface. */
+.sidebar {
+  /* Lock the sidebar to approximately 240 pixels. */
+  width: 240px;
+  /* Prevent the sidebar from shrinking. */
+  flex: 0 0 240px;
+  /* Give the sidebar a crisp white background. */
+  background: var(--white);
+  /* Apply subtle rounded outer corners. */
+  border-radius: var(--radius-lg);
+  /* Add internal spacing around the navigation. */
+  padding: 18px 12px;
+}
+/* Align the sidebar hamburger and brand title. */
+.sidebar-header {
+  /* Arrange the brand items horizontally. */
+  display: flex;
+  /* Vertically center the brand items. */
+  align-items: center;
+  /* Place items 10 pixels apart. */
+  gap: 10px;
+  /* Add bottom breathing room below the header. */
+  margin-bottom: 28px;
+}
+/* Remove default button styling for icon-only controls. */
+.icon-button,
+.more-button,
+.add-button,
+.action-button,
+.tab {
+  /* Use a pointer cursor to show controls are interactive. */
+  cursor: pointer;
+  /* Remove default button borders. */
+  border: none;
+  /* Set a transparent button background. */
+  background: transparent;
+  /* Apply the inherited text color. */
+  color: inherit;
+  /* Remove default font emphasis. */
+  font: inherit;
+}
+/* Style the hamburger button specifically. */
+.menu-button {
+  /* Give it a compact fixed width. */
+  width: 28px;
+  /* Give it a compact fixed height. */
+  height: 28px;
+  /* Center the icon inside the button. */
+  display: grid;
+  /* Place the icon in the middle of the grid. */
+  place-items: center;
+  /* Keep the menu icon at a moderate size. */
+  font-size: 17px;
+}
+/* Style the application brand text. */
+.brand-title {
+  /* Use medium-weight branding text. */
+  font-weight: 700;
+  /* Set a clear 20 pixel brand size. */
+  font-size: 20px;
+}
+/* Stack each navigation group vertically. */
+.sidebar-menu {
+  /* Arrange links in a vertical column. */
+  display: flex;
+  /* Stack links downward. */
+  flex-direction: column;
+  /* Add vertical spacing between menu items. */
+  gap: 2px;
+}
+/* Style every individual sidebar link. */
+.menu-item {
+  /* Use flexbox to align icon, label, and chevron. */
+  display: flex;
+  /* Vertically center link contents. */
+  align-items: center;
+  /* Add equal left and right padding. */
+  padding: 10px 8px;
+  /* Remove underlines from navigation links. */
+  text-decoration: none;
+  /* Inherit the page text color. */
+  color: inherit;
+  /* Set a clear link text size. */
+  font-size: 14px;
+  /* Round hoverable link backgrounds. */
+  border-radius: 8px;
+}
+/* Give the menu label a little breathing room. */
+.menu-item span {
+  /* Add space after the left icon. */
+  margin-left: 10px;
+}
+/* Push the chevron to the far right. */
+.menu-chevron {
+  /* Pull the chevron away from the label. */
+  margin-left: auto;
+  /* Keep the chevron small and subdued. */
+  font-size: 11px;
+}
+/* Draw the thin separators between menu groups. */
+.menu-divider {
+  /* Set a thin divider height. */
+  height: 1px;
+  /* Add light vertical spacing. */
+  margin: 12px 8px;
+  /* Use the shared subtle border color. */
+  background: var(--border);
+}
+/* Let the center workspace consume remaining width. */
+.workspace {
+  /* Allow the workspace to grow within the row. */
+  flex: 1 1 auto;
+  /* Keep it from shrinking below a usable board width. */
+  min-width: 520px;
+  /* Add bottom padding for the card area. */
+  padding-bottom: 16px;
+}
+/* Style the top search-and-actions header. */
+.top-header {
+  /* Put search and right actions on opposite ends. */
+  display: flex;
+  /* Vertically align header controls. */
+  align-items: center;
+  /* Add space between the search and actions. */
+  justify-content: space-between;
+  /* Set a fixed comfortable header height. */
+  height: 48px;
+}
+/* Style the rounded search field. */
+.search-box {
+  /* Arrange input and icon horizontally. */
+  display: flex;
+  /* Vertically center search contents. */
+  align-items: center;
+  /* Make the search field fill available header width. */
+  width: 72%;
+  /* Set a white search background. */
+  background: var(--white);
+  /* Apply a large pill border radius. */
+  border-radius: 999px;
+  /* Add horizontal interior spacing. */
+  padding: 0 14px;
+  /* Add a subtle border. */
+  border: 1px solid var(--border);
+}
+/* Remove default input borders and let it expand. */
+.search-box input {
+  /* Let the input fill the available search width. */
+  flex: 1;
+  /* Remove the browser input border. */
+  border: none;
+  /* Remove the browser input outline. */
+  outline: none;
+  /* Set a comfortable search height. */
+  height: 38px;
+  /* Set the search text size. */
+  font-size: 13px;
+  /* Keep a white input background. */
+  background: var(--white);
+}
+/* Style the search icon at the right. */
+.search-box i {
+  /* Color the search icon dark gray. */
+  color: var(--muted);
+  /* Set a clear icon size. */
+  font-size: 14px;
+}
+/* Align notification and view icons. */
+.header-actions {
+  /* Arrange header icons horizontally. */
+  display: flex;
+  /* Put 8 pixels between icons. */
+  gap: 8px;
+  /* Vertically center the icon buttons. */
+  align-items: center;
+}
+/* Give header icon buttons a fixed touch area. */
+.header-actions .icon-button {
+  /* Use a centered grid layout. */
+  display: grid;
+  /* Center icon content in the grid. */
+  place-items: center;
+  /* Set a fixed 28 pixel button size. */
+  width: 28px;
+  /* Set a fixed 28 pixel button height. */
+  height: 28px;
+  /* Set the icon size. */
+  font-size: 15px;
+}
+/* Style the tabs and action row below the header. */
+.subnav {
+  /* Arrange tabs and actions with space between. */
+  display: flex;
+  /* Vertically align both sides. */
+  align-items: center;
+  /* Push tabs and actions to opposite ends. */
+  justify-content: space-between;
+  /* Set a 56 pixel sub-navigation height. */
+  height: 56px;
+}
+/* Align the view tab buttons. */
+.tabs {
+  /* Arrange tabs horizontally. */
+  display: flex;
+  /* Align tabs to the bottom of the row. */
+  align-self: stretch;
+  /* Vertically align tab text. */
+  align-items: center;
+  /* Add spacing between tab labels. */
+  gap: 18px;
+}
+/* Style all tab button text. */
+.tab {
+  /* Match the surrounding text size. */
+  font-size: 13px;
+  /* Allow a bottom underline relative to the tab. */
+  position: relative;
+  /* Set tab height to fill the sub-navigation. */
+  height: 100%;
+}
+/* Add the dark underline to the active All tab. */
+.tab.active::after {
+  /* Draw a pseudo-element underline. */
+  content: "";
+  /* Place it at the bottom of the tab. */
+  position: absolute;
+  /* Anchor it to the left edge. */
+  left: 0;
+  /* Anchor it to the bottom edge. */
+  bottom: 8px;
+  /* Make it span the full tab width. */
+  width: 100%;
+  /* Set a 2 pixel underline thickness. */
+  height: 2px;
+  /* Use dark text for the active underline. */
+  background: var(--text);
+}
+/* Align Filters and Sort at the right. */
+.board-actions {
+  /* Arrange action buttons horizontally. */
+  display: flex;
+  /* Add 8 pixels between actions. */
+  gap: 8px;
+}
+/* Style the compact board action buttons. */
+.action-button {
+  /* Arrange icon and label horizontally. */
+  display: flex;
+  /* Vertically center icon and label. */
+  align-items: center;
+  /* Add 8 pixels between icon and label. */
+  gap: 6px;
+  /* Add horizontal internal padding. */
+  padding: 7px 9px;
+  /* Give controls a white background. */
+  background: var(--white);
+  /* Add a subtle border. */
+  border: 1px solid var(--border);
+  /* Round the small action buttons. */
+  border-radius: 8px;
+  /* Set a compact action text size. */
+  font-size: 12px;
+}
+/* Create the three-column Kanban grid. */
+.kanban-board {
+  /* Use a fixed three-column CSS grid. */
+  display: grid;
+  /* Divide available workspace width into three equal columns. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Set 12 pixels between columns. */
+  gap: 12px;
+}
+/* Style each Kanban column surface. */
+.kanban-column {
+  /* Give each column a white card background. */
+  background: var(--white);
+  /* Add a subtle column border. */
+  border: 1px solid var(--border);
+  /* Round the column corners. */
+  border-radius: var(--radius-lg);
+  /* Add internal column spacing. */
+  padding: 10px;
+  /* Allow the column to grow with its cards. */
+  min-width: 0;
+}
+/* Align a column title and add button. */
+.column-header {
+  /* Put title and add button on opposite ends. */
+  display: flex;
+  /* Vertically center the heading items. */
+  align-items: center;
+  /* Push the add button to the right. */
+  justify-content: space-between;
+  /* Set a 36 pixel heading height. */
+  height: 36px;
+  /* Add bottom spacing before task cards. */
+  margin-bottom: 8px;
+}
+/* Style the Kanban column title. */
+.column-header h2 {
+  /* Use a medium 14 pixel title. */
+  font-size: 14px;
+  /* Add a little left space. */
+  margin-left: 2px;
+}
+/* Style circular add buttons. */
+.add-button {
+  /* Use grid centering for the plus symbol. */
+  display: grid;
+  /* Place the plus in the exact center. */
+  place-items: center;
+  /* Set a 24 pixel circular size. */
+  width: 24px;
+  /* Match the width with the height. */
+  height: 24px;
+  /* Draw a subtle circular border. */
+  border: 1px solid var(--border);
+  /* Make the button a perfect circle. */
+  border-radius: 50%;
+  /* Set a clear plus size. */
+  font-size: 18px;
+  /* Give it a white background. */
+  background: var(--white);
+}
+/* Stack task cards vertically inside a column. */
+.task-list {
+  /* Arrange cards in a vertical column. */
+  display: flex;
+  /* Stack cards downward. */
+  flex-direction: column;
+  /* Put 10 pixels between cards. */
+  gap: 10px;
+}
+/* Style each task card. */
+.task-card {
+  /* Give cards a crisp white background. */
+  background: var(--white);
+  /* Add a subtle card border. */
+  border: 1px solid var(--border);
+  /* Round card corners. */
+  border-radius: 10px;
+  /* Add compact interior spacing. */
+  padding: 10px;
+  /* Keep text readable when cards become narrow. */
+  min-width: 0;
+}
+/* Align task title and three-dot menu. */
+.card-heading {
+  /* Arrange title and menu horizontally. */
+  display: flex;
+  /* Vertically align title and menu. */
+  align-items: center;
+  /* Keep the menu at the right edge. */
+  justify-content: space-between;
+}
+/* Style task card titles. */
+.card-heading h3 {
+  /* Use a compact 13 pixel title. */
+  font-size: 13px;
+  /* Weight titles moderately. */
+  font-weight: 700;
+  /* Prevent very long titles from forcing overflow. */
+  overflow-wrap: anywhere;
+}
+/* Style the three-dot card menu button. */
+.more-button {
+  /* Add a small fixed width for consistency. */
+  width: 18px;
+  /* Center the dots icon. */
+  text-align: center;
+  /* Set a 10 pixel icon size. */
+  font-size: 10px;
+}
+/* Style the card subtitle. */
+.task-subtitle {
+  /* Use a smaller secondary text size. */
+  font-size: 10px;
+  /* Use muted gray for secondary text. */
+  color: var(--muted);
+  /* Add space below the subtitle. */
+  margin-top: 3px;
+  /* Add space above the progress label. */
+  margin-bottom: 9px;
+}
+/* Right-align the progress percentage label. */
+.progress-label {
+  /* Align the label to the right. */
+  text-align: right;
+  /* Set a compact 9 pixel label size. */
+  font-size: 9px;
+  /* Weight the label slightly. */
+  font-weight: 700;
+  /* Add a small gap below the label. */
+  margin-bottom: 4px;
+}
+/* Style the shared progress track. */
+.progress-track {
+  /* Make the track use the full card width. */
+  width: 100%;
+  /* Set a short 6 pixel bar height. */
+  height: 6px;
+  /* Add a visible light gray track. */
+  background: #D1D5DB;
+  /* Make the track fully rounded. */
+  border-radius: 999px;
+  /* Clip the fill to the track corners. */
+  overflow: hidden;
+}
+/* Style the colored progress fill inside each track. */
+.progress-fill {
+  /* Let the inline width determine fill size. */
+  height: 100%;
+  /* Round the fill ends. */
+  border-radius: 999px;
+}
+/* Make To do progress fills use black. */
+.todo-progress .progress-fill {
+  /* Apply the requested near-black fill. */
+  background: var(--text);
+}
+/* Give purple progress tracks a soft gray base. */
+.progress-purple {
+  /* Use light gray as the purple column track. */
+  background: #D8D5F3;
+}
+/* Make In Progress fills use vibrant purple. */
+.progress-purple .progress-fill {
+  /* Apply the requested purple fill. */
+  background: var(--purple);
+}
+/* Give Done tracks a soft peach base. */
+.progress-orange {
+  /* Apply the requested peach track. */
+  background: var(--peach);
+}
+/* Make Done fills use burnt orange. */
+.progress-orange .progress-fill {
+  /* Apply the requested orange fill. */
+  background: var(--orange);
+}
+/* Align the date pill and metadata footer. */
+.card-footer {
+  /* Put date and metadata on opposite ends. */
+  display: flex;
+  /* Vertically align footer items. */
+  align-items: center;
+  /* Spread footer items across the row. */
+  justify-content: space-between;
+  /* Add space above the footer. */
+  margin-top: 12px;
+}
+/* Style the small date pill. */
+.date-pill {
+  /* Add compact interior spacing. */
+  padding: 5px 7px;
+  /* Give the date a subtle gray background. */
+  background: #F3F4F6;
+  /* Round the date pill. */
+  border-radius: 999px;
+  /* Set a small date text size. */
+  font-size: 9px;
+}
+/* Align comments and attachment metadata. */
+.card-meta {
+  /* Arrange metadata horizontally. */
+  display: flex;
+  /* Add 7 pixels between metadata items. */
+  gap: 7px;
+  /* Set a small metadata text size. */
+  font-size: 9px;
+}
+/* Style individual metadata values. */
+.card-meta span {
+  /* Keep icon and number together. */
+  display: inline-flex;
+  /* Vertically align icon and number. */
+  align-items: center;
+  /* Add 3 pixels between icon and number. */
+  gap: 3px;
+}
+/* Style the fixed-width right utility rail. */
+.right-panel {
+  /* Lock the utility panel to approximately 280 pixels. */
+  width: 280px;
+  /* Prevent the panel from shrinking. */
+  flex: 0 0 280px;
+  /* Stack the calendar and project cards vertically. */
+  display: flex;
+  /* Place widgets in a column. */
+  flex-direction: column;
+  /* Add 16 pixels between widgets. */
+  gap: 16px;
+}
+/* Style both white utility widgets. */
+.widget {
+  /* Give widgets a crisp white background. */
+  background: var(--white);
+  /* Add a subtle widget border. */
+  border: 1px solid var(--border);
+  /* Round widget corners by 12 pixels. */
+  border-radius: var(--radius-lg);
+  /* Add compact widget padding. */
+  padding: 10px;
+}
+/* Style utility widget titles. */
+.widget h2 {
+  /* Set a clear 14 pixel widget title. */
+  font-size: 14px;
+  /* Add bottom spacing below the title. */
+  margin-bottom: 12px;
+}
+/* Style the month selector row. */
+.month-row {
+  /* Put month and chevron on opposite ends. */
+  display: flex;
+  /* Vertically center month and chevron. */
+  align-items: center;
+  /* Push chevron to the right. */
+  justify-content: space-between;
+  /* Set a small month text size. */
+  font-size: 12px;
+  /* Add bottom spacing above the grid. */
+  margin-bottom: 10px;
+}
+/* Create the calendar's 7-column grid. */
+.calendar-grid {
+  /* Use CSS Grid for exact 7-column dates. */
+  display: grid;
+  /* Create seven equal width columns. */
+  grid-template-columns: repeat(7, 1fr);
+  /* Center weekday and date labels. */
+  text-align: center;
+}
+/* Style weekday labels. */
+.weekday-row {
+  /* Set weekday text size. */
+  font-size: 9px;
+  /* Use muted text for weekday letters. */
+  color: var(--muted);
+  /* Add bottom grid spacing. */
+  margin-bottom: 8px;
+}
+/* Style the date grid and individual dates. */
+.dates-grid {
+  /* Set date text size. */
+  font-size: 10px;
+  /* Add vertical spacing between date rows. */
+  row-gap: 14px;
+}
+/* Stack compact project summary cards vertically. */
+.project-list {
+  /* Arrange project cards in a column. */
+  display: flex;
+  /* Stack cards downward. */
+  flex-direction: column;
+  /* Add 8 pixels between project cards. */
+  gap: 8px;
+}
+/* Style each compact project summary card. */
+.project-card {
+  /* Give project cards a subtle white-gray fill. */
+  background: #FAFAFC;
+  /* Add a thin border around the card. */
+  border: 1px solid var(--border);
+  /* Round compact project cards. */
+  border-radius: 8px;
+  /* Add 12 pixels of interior spacing. */
+  padding: 12px 10px;
+  /* Set a fixed 74 pixel card height. */
+  height: 74px;
+}
+/* Style project summary titles. */
+.project-card h3 {
+  /* Set a medium 12 pixel title size. */
+  font-size: 12px;
+  /* Add slight bottom spacing. */
+  margin-bottom: 5px;
+}
+/* Style project summary subtitles. */
+.project-card p {
+  /* Set a small 9 pixel subtitle size. */
+  font-size: 9px;
+  /* Use muted gray for the subtitle. */
+  color: var(--muted);
+  /* Keep subtitles from growing the card. */
+  white-space: nowrap;
+  /* Hide any subtitle text that exceeds the card. */
+  overflow: hidden;
+  /* Add an ellipsis when subtitle text is clipped. */
+  text-overflow: ellipsis;
+}
+/* Add a responsive layout for medium desktop screens. */
+@media (max-width: 1100px) {
+  /* Shrink the left navigation at medium widths. */
+  .sidebar {
+    /* Reduce sidebar width to 210 pixels. */
+    width: 210px;
+    /* Keep flex sizing synchronized with width. */
+    flex-basis: 210px;
+  }
+  /* Shrink the right utility rail at medium widths. */
+  .right-panel {
+    /* Reduce right panel width to 250 pixels. */
+    width: 250px;
+    /* Keep flex sizing synchronized with width. */
+    flex-basis: 250px;
+  }
+}
+/* Add a stacked layout for tablet and narrow screens. */
+@media (max-width: 900px) {
+  /* Allow the dashboard to wrap into a vertical layout. */
+  .dashboard {
+    /* Stack major regions instead of keeping one row. */
+    flex-direction: column;
+  }
+  /* Make the sidebar span the full width on narrow screens. */
+  .sidebar {
+    /* Remove fixed sidebar width. */
+    width: 100%;
+    /* Allow sidebar to grow naturally. */
+    flex-basis: auto;
+  }
+  /* Make the center workspace span the full width. */
+  .workspace {
+    /* Remove the desktop minimum width. */
+    min-width: 0;
+  }
+  /* Make the right panel span the full width. */
+  .right-panel {
+    /* Remove fixed right panel width. */
+    width: 100%;
+    /* Allow right panel to grow naturally. */
+    flex-basis: auto;
+  }
+}
+/* Reduce the Kanban to one column on very narrow screens. */
+@media (max-width: 620px) {
+  /* Switch Kanban board to a vertical layout. */
+  .kanban-board {
+    /* Use one column that fills the workspace. */
+    grid-template-columns: 1fr;
+  }
+  /* Let search and actions remain usable on narrow screens. */
+  .search-box {
+    /* Give search most of the header width. */
+    width: calc(100% - 70px);
+  }
+  /* Allow sub-navigation items to wrap. */
+  .subnav {
+    /* Add vertical breathing room. */
+    height: auto;
+    /* Allow tabs and actions to wrap. */
+    flex-wrap: wrap;
+    /* Add 10 pixels around the wrapped row. */
+    padding: 8px 0;
+  }
+}
