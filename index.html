@@ -8,12 +8,12 @@
   <meta charset="UTF-8">
   <!-- Make the layout responsive to the device viewport width. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Load Font Awesome for lightweight interface icons. -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <!-- Set the name shown in the browser tab. -->
   <title>Todo App Dashboard</title>
   <!-- Connect the page to its external stylesheet. -->
   <link rel="stylesheet" href="style.css">
+  <!-- Load dashboard interactions after the document has been parsed. -->
+  <script src="script.js" defer></script>
 <!-- Close the head section. -->
 </head>
 <!-- Begin the visible page content. -->
@@ -25,7 +25,7 @@
       <!-- Create the brand row at the top of the sidebar. -->
       <div class="sidebar-header">
         <!-- Show a hamburger menu button for the app navigation. -->
-        <button class="icon-button menu-button" type="button" aria-label="Open menu">
+        <button class="icon-button menu-button" type="button" aria-label="Open menu" data-action="toggle-sidebar">
           <!-- Render the hamburger icon with Font Awesome. -->
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
         <!-- Close the menu button. -->
@@ -167,13 +167,13 @@
         <!-- Create the right-side header actions. -->
         <div class="header-actions">
           <!-- Create the notification button. -->
-          <button class="icon-button" type="button" aria-label="Notifications">
+          <button class="icon-button" type="button" aria-label="Notifications" data-action="notifications">
             <!-- Render the bell icon. -->
             <i class="fa-regular fa-bell" aria-hidden="true"></i>
           <!-- Close the notification button. -->
           </button>
           <!-- Create the list view toggle button. -->
-          <button class="icon-button" type="button" aria-label="List view">
+          <button class="icon-button" type="button" aria-label="List view" data-action="toggle-list-view">
             <!-- Render the list icon. -->
             <i class="fa-solid fa-list" aria-hidden="true"></i>
           <!-- Close the view button. -->
@@ -187,19 +187,19 @@
         <!-- Group the left-side view tabs. -->
         <div class="tabs">
           <!-- Mark All as the active tab. -->
-          <button class="tab active" type="button">All</button>
+          <button class="tab active" type="button" data-view="all">All</button>
           <!-- Create the Overview tab. -->
-          <button class="tab" type="button">Overview</button>
+          <button class="tab" type="button" data-view="overview">Overview</button>
           <!-- Create the Project tab. -->
-          <button class="tab" type="button">Project</button>
+          <button class="tab" type="button" data-view="project">Project</button>
           <!-- Create the List tab. -->
-          <button class="tab" type="button">List</button>
+          <button class="tab" type="button" data-view="list">List</button>
         <!-- Close the tabs group. -->
         </div>
         <!-- Group the right-side board actions. -->
         <div class="board-actions">
           <!-- Create the Filters button. -->
-          <button class="action-button" type="button">
+          <button class="action-button" type="button" data-action="filters" aria-expanded="false">
             <!-- Render the filter icon. -->
             <i class="fa-solid fa-filter" aria-hidden="true"></i>
             <!-- Write the Filters label. -->
@@ -207,7 +207,7 @@
           <!-- Close the Filters button. -->
           </button>
           <!-- Create the Sort button. -->
-          <button class="action-button" type="button">
+          <button class="action-button" type="button" data-action="sort" aria-expanded="false">
             <!-- Render the sort icon. -->
             <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
             <!-- Write the Sort label. -->
@@ -221,7 +221,7 @@
       <!-- Create the three-column Kanban board. -->
       <section class="kanban-board" aria-label="Kanban board">
         <!-- Create the To do List column. -->
-        <section class="kanban-column">
+        <section class="kanban-column" data-status="todo">
           <!-- Create the column heading row. -->
           <header class="column-header">
             <!-- Display the To do List title. -->
@@ -275,7 +275,7 @@
         <!-- Close the To do List column. -->
         </section>
         <!-- Create the In Progress column. -->
-        <section class="kanban-column">
+        <section class="kanban-column" data-status="progress">
           <!-- Create the In Progress heading row. -->
           <header class="column-header"><h2>In Progress</h2><button class="add-button" type="button" aria-label="Add task to In Progress">+</button></header>
           <!-- Start the In Progress card stack. -->
@@ -293,7 +293,7 @@
         <!-- Close the In Progress column. -->
         </section>
         <!-- Create the Done column. -->
-        <section class="kanban-column">
+        <section class="kanban-column" data-status="done">
           <!-- Create the Done heading row. -->
           <header class="column-header"><h2>Done</h2><button class="add-button" type="button" aria-label="Add task to Done">+</button></header>
           <!-- Start the Done card stack. -->
@@ -321,15 +321,24 @@
         <!-- Display the Calendar card title. -->
         <h2>Calendar</h2>
         <!-- Create the month selector row. -->
-        <div class="month-row"><strong>Mar 2025</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></div>
+        <div class="month-row">
+          <!-- Provide a control for moving to the previous month. -->
+          <button class="month-arrow" type="button" aria-label="Previous month" data-month-step="-1"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <!-- Show the currently selected calendar month. -->
+          <strong class="month-label">Mar 2025</strong>
+          <!-- Provide a control for moving to the next month. -->
+          <button class="month-arrow" type="button" aria-label="Next month" data-month-step="1"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
         <!-- Create the seven-column weekday header. -->
         <div class="calendar-grid weekday-row"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
         <!-- Create the dates grid for the month. -->
-        <div class="calendar-grid dates-grid">
+        <div class="calendar-grid dates-grid" aria-label="Calendar dates">
           <!-- Add dates 1 through 31. -->
           <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
         <!-- Close the dates grid. -->
         </div>
+        <!-- Announce non-blocking status messages to assistive technology. -->
+        <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
       <!-- Close the calendar card. -->
       </section>
       <!-- Create Today's Project card. -->

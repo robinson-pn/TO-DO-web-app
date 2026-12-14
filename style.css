@@ -337,6 +337,17 @@ body {
   /* Allow the column to grow with its cards. */
   min-width: 0;
 }
+/* Explain when filters leave a column without visible tasks. */
+.empty-column {
+  /* Use muted text for the empty-state message. */
+  color: var(--muted);
+  /* Center the explanatory message. */
+  text-align: center;
+  /* Add enough vertical space for the message to read clearly. */
+  padding: 18px 8px;
+  /* Set a compact empty-state text size. */
+  font-size: 12px;
+}
 /* Align a column title and add button. */
 .column-header {
   /* Put title and add button on opposite ends. */
@@ -643,6 +654,502 @@ body {
   /* Add an ellipsis when subtitle text is clipped. */
   text-overflow: ellipsis;
 }
+/* Give the active sidebar destination a clear but subtle highlight. */
+.menu-item.active {
+  /* Use a light lavender fill for the selected navigation item. */
+  background: #F1F0FF;
+  /* Use the dashboard accent color for the selected link. */
+  color: var(--purple);
+}
+/* Style the previous and next month buttons. */
+.month-arrow {
+  /* Center each calendar arrow in its button. */
+  display: grid;
+  /* Place the arrow in the center of the grid. */
+  place-items: center;
+  /* Give each arrow a comfortable click target. */
+  width: 24px;
+  /* Keep the calendar controls compact. */
+  height: 24px;
+  /* Remove native button borders. */
+  border: 0;
+  /* Keep the buttons visually transparent. */
+  background: transparent;
+  /* Inherit the normal dashboard text color. */
+  color: inherit;
+  /* Show that the month buttons can be clicked. */
+  cursor: pointer;
+}
+/* Keep the month label centered between the arrows. */
+.month-label {
+  /* Push the label into the center position. */
+  margin: 0 auto;
+}
+/* Show that calendar dates can be selected. */
+.dates-grid button {
+  /* Remove default button borders. */
+  border: 0;
+  /* Keep date cells transparent. */
+  background: transparent;
+  /* Match the surrounding calendar text. */
+  color: inherit;
+  /* Show that date cells are interactive. */
+  cursor: pointer;
+  /* Give each date a minimum touch target. */
+  min-height: 24px;
+  /* Round the selected date background. */
+  border-radius: 50%;
+}
+/* Highlight the currently selected calendar date. */
+.dates-grid button.selected {
+  /* Use the purple accent as the selection color. */
+  background: var(--purple);
+  /* Use white text for contrast on the selected date. */
+  color: var(--white);
+}
+/* Add a small marker to calendar days that have due tasks. */
+.dates-grid button.has-tasks:not(.selected)::after {
+  /* Draw a tiny dot below the date number. */
+  content: "";
+  /* Place the dot at the center beneath the number. */
+  display: block;
+  /* Give the marker a small circular size. */
+  width: 3px;
+  /* Keep the marker perfectly round. */
+  height: 3px;
+  /* Center the marker beneath its date text. */
+  margin: 0 auto;
+  /* Use the purple accent for due-date markers. */
+  background: var(--purple);
+  /* Make the marker a circle. */
+  border-radius: 50%;
+}
+/* Make project summaries keyboard and pointer accessible. */
+.project-card[role="button"] {
+  /* Show that project summaries can be selected. */
+  cursor: pointer;
+}
+/* Add a visible keyboard focus ring to interactive controls. */
+:focus-visible {
+  /* Draw a clear purple outline around focused controls. */
+  outline: 2px solid var(--purple);
+  /* Keep the outline slightly away from the control edge. */
+  outline-offset: 2px;
+}
+/* Place task action menus over their task cards. */
+.task-card {
+  /* Establish a positioning context for task menus. */
+  position: relative;
+}
+/* Style the task edit and delete popover. */
+.task-menu,
+.control-popover {
+  /* Place menus above surrounding dashboard content. */
+  position: absolute;
+  /* Keep menus above cards and utility widgets. */
+  z-index: 20;
+  /* Give menus a white surface. */
+  background: var(--white);
+  /* Draw a subtle menu border. */
+  border: 1px solid var(--border);
+  /* Round menu corners. */
+  border-radius: 10px;
+  /* Add a soft shadow to separate menus from the page. */
+  box-shadow: 0 10px 24px rgb(17 24 39 / 14%);
+  /* Add compact spacing inside the menu. */
+  padding: 6px;
+}
+/* Position a task menu against the card's upper-right corner. */
+.task-menu {
+  /* Anchor the menu to the card's right edge. */
+  right: 8px;
+  /* Place it just below the card heading. */
+  top: 38px;
+  /* Give task menus a readable fixed width. */
+  min-width: 140px;
+}
+/* Stack task menu actions vertically. */
+.task-menu button {
+  /* Let each action use the whole menu width. */
+  display: block;
+  /* Align action labels to the left. */
+  width: 100%;
+  /* Add space around each action label. */
+  padding: 8px;
+  /* Remove default button borders. */
+  border: 0;
+  /* Keep each action surface transparent. */
+  background: transparent;
+  /* Align text with the dashboard. */
+  color: inherit;
+  /* Align action text to the left. */
+  text-align: left;
+  /* Round hovered action backgrounds. */
+  border-radius: 6px;
+  /* Show the pointer over menu actions. */
+  cursor: pointer;
+}
+/* Highlight a task action when it is hovered. */
+.task-menu button:hover,
+.control-popover button:hover {
+  /* Use a soft lavender hover surface. */
+  background: #F3F4FA;
+}
+/* Place filter and sort popovers below their trigger buttons. */
+.control-popover {
+  /* Keep filter and sort controls above the board. */
+  top: calc(100% + 6px);
+  /* Align the popover to the right of the action row. */
+  right: 0;
+  /* Give the popover enough width for its controls. */
+  width: 220px;
+}
+/* Provide a positioning context for filter and sort popovers. */
+.board-actions {
+  /* Anchor control popovers to this action group. */
+  position: relative;
+}
+/* Style headings inside action popovers. */
+.popover-title {
+  /* Add space below the popover heading. */
+  margin: 4px 6px 8px;
+  /* Emphasize the short popover heading. */
+  font-weight: 700;
+  /* Use a compact heading size. */
+  font-size: 13px;
+}
+/* Style labels in the filter and sort popovers. */
+.control-popover label {
+  /* Stack label text above its input. */
+  display: block;
+  /* Add space between label and next control. */
+  margin: 8px 6px;
+  /* Use a compact label size. */
+  font-size: 12px;
+}
+/* Style select controls in popovers and the task dialog. */
+.control-popover select,
+.task-dialog select,
+.task-dialog input,
+.task-dialog textarea {
+  /* Let form controls fill their parent width. */
+  width: 100%;
+  /* Add comfortable spacing inside controls. */
+  padding: 9px;
+  /* Draw a subtle control border. */
+  border: 1px solid var(--border);
+  /* Round form controls. */
+  border-radius: 7px;
+  /* Use a white control background. */
+  background: var(--white);
+  /* Use the main dashboard text color. */
+  color: var(--text);
+  /* Match dashboard text in controls. */
+  font: inherit;
+}
+/* Style the clear-filters button in the popover. */
+.control-popover .clear-filters {
+  /* Fill the popover width. */
+  width: 100%;
+  /* Add a small top gap. */
+  margin-top: 6px;
+  /* Add button padding. */
+  padding: 8px;
+  /* Remove default button borders. */
+  border: 0;
+  /* Use a soft neutral background. */
+  background: #F3F4FA;
+  /* Round the clear button corners. */
+  border-radius: 7px;
+  /* Show that the control can be clicked. */
+  cursor: pointer;
+}
+/* Style the task editor dialog surface. */
+.task-dialog {
+  /* Limit the dialog width while preserving mobile padding. */
+  width: min(460px, calc(100vw - 32px));
+  /* Let the browser center the dialog horizontally. */
+  margin: auto;
+  /* Remove the browser's default dialog border. */
+  border: 1px solid var(--border);
+  /* Round dialog corners. */
+  border-radius: 16px;
+  /* Use a white dialog surface. */
+  background: var(--white);
+  /* Use the dashboard text color in the dialog. */
+  color: var(--text);
+  /* Add generous inner spacing. */
+  padding: 22px;
+  /* Add a subtle shadow below the dialog. */
+  box-shadow: 0 24px 70px rgb(17 24 39 / 24%);
+}
+/* Dim the dashboard behind the open task dialog. */
+.task-dialog::backdrop {
+  /* Add a semi-transparent dark overlay. */
+  background: rgb(17 24 39 / 45%);
+}
+/* Align dialog title and close button. */
+.dialog-header {
+  /* Put the title and close action on one row. */
+  display: flex;
+  /* Vertically align dialog header items. */
+  align-items: center;
+  /* Push the close button to the far edge. */
+  justify-content: space-between;
+  /* Add space below the dialog header. */
+  margin-bottom: 16px;
+}
+/* Style the dialog heading. */
+.dialog-header h2 {
+  /* Set the heading size for the modal. */
+  font-size: 20px;
+}
+/* Style the dialog close button. */
+.dialog-close {
+  /* Remove default button borders. */
+  border: 0;
+  /* Keep the close button transparent. */
+  background: transparent;
+  /* Set a clear close icon size. */
+  font-size: 20px;
+  /* Show the pointer over the close control. */
+  cursor: pointer;
+}
+/* Stack the task dialog form fields. */
+.task-dialog form {
+  /* Arrange fields in a vertical flex column. */
+  display: flex;
+  /* Stack form fields vertically. */
+  flex-direction: column;
+  /* Set even space between fields. */
+  gap: 12px;
+}
+/* Stack a form label above its control. */
+.task-dialog label {
+  /* Display field label and control as a column. */
+  display: flex;
+  /* Put label text before its field. */
+  flex-direction: column;
+  /* Add a small gap between label and field. */
+  gap: 6px;
+  /* Use a readable label size. */
+  font-size: 13px;
+  /* Weight labels for clarity. */
+  font-weight: 600;
+}
+/* Let task descriptions resize vertically. */
+.task-dialog textarea {
+  /* Give the description enough initial height. */
+  min-height: 84px;
+  /* Allow vertical resizing without changing width. */
+  resize: vertical;
+}
+/* Align task dialog form actions. */
+.dialog-actions {
+  /* Place form actions on one row. */
+  display: flex;
+  /* Align actions to the right edge. */
+  justify-content: flex-end;
+  /* Add space between action buttons. */
+  gap: 8px;
+  /* Add a gap above the buttons. */
+  margin-top: 4px;
+}
+/* Style dialog action buttons. */
+.dialog-actions button {
+  /* Add comfortable button padding. */
+  padding: 9px 14px;
+  /* Draw a subtle button border. */
+  border: 1px solid var(--border);
+  /* Round dialog action buttons. */
+  border-radius: 8px;
+  /* Use a white button background. */
+  background: var(--white);
+  /* Use the dashboard text color. */
+  color: var(--text);
+  /* Show that the buttons can be clicked. */
+  cursor: pointer;
+}
+/* Emphasize the primary form submission button. */
+.dialog-actions .primary-action {
+  /* Use the purple accent fill for the main action. */
+  background: var(--purple);
+  /* Remove the border from the accent button. */
+  border-color: var(--purple);
+  /* Use white text on the purple button. */
+  color: var(--white);
+}
+/* Position short status notices in the viewport. */
+.toast-region {
+  /* Fix notices to the top-right of the browser window. */
+  position: fixed;
+  /* Keep notices above dialogs and menus. */
+  z-index: 50;
+  /* Offset notices from the viewport top. */
+  top: 16px;
+  /* Offset notices from the viewport right. */
+  right: 16px;
+  /* Stack multiple notices vertically. */
+  display: flex;
+  /* Arrange notices in a vertical stack. */
+  flex-direction: column;
+  /* Add a small gap between notices. */
+  gap: 8px;
+}
+/* Style each short status notice. */
+.toast {
+  /* Limit notice width on small screens. */
+  max-width: min(360px, calc(100vw - 32px));
+  /* Add padding around notice text. */
+  padding: 11px 14px;
+  /* Round the notice corners. */
+  border-radius: 10px;
+  /* Use a dark background for readable contrast. */
+  background: var(--text);
+  /* Set notice text to white. */
+  color: var(--white);
+  /* Add a soft shadow around the notice. */
+  box-shadow: 0 8px 24px rgb(17 24 39 / 20%);
+  /* Set a compact readable notice size. */
+  font-size: 13px;
+}
+/* Give error notices a distinct red background. */
+.toast.error {
+  /* Use a dark red to indicate an error. */
+  background: #B42318;
+}
+/* Highlight a Kanban drop target while dragging a card. */
+.kanban-column.drag-over {
+  /* Add a purple outline around the active drop target. */
+  outline: 2px dashed var(--purple);
+  /* Separate the outline slightly from the column. */
+  outline-offset: 2px;
+}
+/* Fade a task card while it is being dragged. */
+.task-card.dragging {
+  /* Reduce opacity so the dragged item is visually distinct. */
+  opacity: 0.45;
+}
+/* Create a multi-column card layout for the List view. */
+.kanban-board.list-view {
+  /* Stack the status columns vertically in list mode. */
+  grid-template-columns: 1fr;
+}
+/* Lay list-view task cards out in a wider grid. */
+.kanban-board.list-view .task-list {
+  /* Use CSS Grid for a compact card list. */
+  display: grid;
+  /* Fit as many cards as possible at a usable minimum width. */
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+/* Style the board summary shown in Overview. */
+.overview-summary {
+  /* Lay overview counts out in a responsive row. */
+  display: grid;
+  /* Make three equally sized summary tiles. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Add small gaps between summary tiles. */
+  gap: 10px;
+  /* Add space below the summary. */
+  margin-bottom: 12px;
+}
+/* Style each overview count tile. */
+.overview-stat {
+  /* Add interior space around the count. */
+  padding: 12px;
+  /* Give each count a white card surface. */
+  background: var(--white);
+  /* Draw a subtle tile border. */
+  border: 1px solid var(--border);
+  /* Round the summary tile. */
+  border-radius: 10px;
+}
+/* Style the count number inside a summary tile. */
+.overview-stat strong {
+  /* Display the count on its own row. */
+  display: block;
+  /* Make the task count easy to scan. */
+  font-size: 20px;
+}
+/* Style the summary label under a count. */
+.overview-stat span {
+  /* Use muted text for the summary label. */
+  color: var(--muted);
+  /* Set a small label size. */
+  font-size: 11px;
+}
+/* Collapse the desktop sidebar when its menu button is toggled. */
+.sidebar-collapsed .sidebar {
+  /* Reduce the sidebar to a narrow icon rail. */
+  width: 72px;
+  /* Keep flex sizing matched to the narrow width. */
+  flex-basis: 72px;
+}
+/* Hide text and chevrons in the collapsed navigation. */
+.sidebar-collapsed .brand-title,
+.sidebar-collapsed .menu-item span,
+.sidebar-collapsed .menu-chevron {
+  /* Hide labels while preserving the navigation icons. */
+  display: none;
+}
+/* Center navigation icons in the collapsed sidebar. */
+.sidebar-collapsed .menu-item {
+  /* Center each remaining icon. */
+  justify-content: center;
+}
+/* Remove the label spacing when the sidebar is collapsed. */
+.sidebar-collapsed .menu-item span {
+  /* Remove the normal icon-to-label gap. */
+  margin-left: 0;
+}
+/* Preserve the full-width navigation on tablet and phone layouts. */
+@media (max-width: 900px) {
+  /* Prevent desktop collapse sizing from overriding stacked navigation. */
+  .sidebar-collapsed .sidebar {
+    /* Keep the sidebar spanning the viewport width. */
+    width: 100%;
+    /* Let the sidebar use its natural stacked size. */
+    flex-basis: auto;
+  }
+  /* Keep navigation labels visible when the sidebar is stacked. */
+  .sidebar-collapsed .brand-title,
+  .sidebar-collapsed .menu-item span,
+  .sidebar-collapsed .menu-chevron {
+    /* Restore labels and chevrons for narrow layouts. */
+    display: initial;
+  }
+  /* Restore the normal link alignment on narrow layouts. */
+  .sidebar-collapsed .menu-item {
+    /* Align icon, label, and chevron as a full navigation row. */
+    justify-content: flex-start;
+  }
+}
+/* Change the page colors when the user selects the dark theme. */
+body.theme-dark {
+  /* Set the dark page surface. */
+  --page-bg: #171923;
+  /* Set dark mode cards to a deep gray. */
+  --white: #222532;
+  /* Set subtle borders for dark surfaces. */
+  --border: #3A3D4B;
+  /* Set high-contrast light text. */
+  --text: #F3F4F6;
+  /* Set softer light-gray secondary text. */
+  --muted: #A7ACB9;
+}
+/* Make the dark theme's date and hover fills visible. */
+body.theme-dark .date-pill,
+body.theme-dark .task-menu button:hover,
+body.theme-dark .control-popover button:hover,
+body.theme-dark .control-popover .clear-filters {
+  /* Use a dark neutral fill in dark mode. */
+  background: #303342;
+}
+/* Keep the sidebar highlight visible in dark mode. */
+body.theme-dark .menu-item.active {
+  /* Use a low-contrast purple selection surface. */
+  background: #302B55;
+}
 /* Add a responsive layout for medium desktop screens. */
 @media (max-width: 1100px) {
   /* Shrink the left navigation at medium widths. */
@@ -707,5 +1214,10 @@ body {
     flex-wrap: wrap;
     /* Add 10 pixels around the wrapped row. */
     padding: 8px 0;
+  }
+  /* Keep the overview statistics usable on mobile. */
+  .overview-summary {
+    /* Stack summary tiles in one column on narrow screens. */
+    grid-template-columns: 1fr;
   }
 }
